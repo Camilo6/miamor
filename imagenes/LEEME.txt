@@ -1,0 +1,27 @@
+Pon aquí tus fotos con estos nombres (en minúsculas):
+
+portada.jpg    -> la primera foto que verá
+foto1.jpg      -> "El comienzo"
+foto2.jpg      -> "Nuestra primera cita"
+foto3.jpg      -> "Tu sonrisa"
+foto4.jpg      -> "Aventuras"
+foto5.jpg      -> "Risas"
+foto6.jpg      -> "Mi lugar seguro"
+foto7.jpg      -> "Nosotros"
+foto8.jpg      -> "Lo que viene"
+sorpresa.jpg   -> la que aparece al raspar
+final.jpg      -> la que aparece cuando diga que SÍ
+
+Todas las fotos se muestran completas, sean verticales u horizontales.
+
+Ya incluidas (su caricatura, se usan en la caminata y en la pregunta final):
+el.png
+ella.png
+juntos.png
+beso.jpg
+
+También sirven .jpeg, .png y .webp. Las fotos .HEIC de iPhone NO funcionan:
+conviértelas a JPG antes. Ideal que cada foto pese menos de 1 MB.
+
+Canción (opcional): guárdala como  musica\cancion.mp3
+Si no la pones, suena una cajita musical suave.
