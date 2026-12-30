@@ -1,0 +1,185 @@
+:root { --rosa: #ff6f9c; --crema: #fff6ee; --noche: #160f33; --oro: #ffd98a; --corazon: #b4b4c2; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Quicksand", system-ui, sans-serif;
+  color: var(--crema);
+  background: linear-gradient(180deg, #0d0a24, var(--noche) 30%, #3b1b52 60%, #7a2f5f 85%, #c2556f) var(--noche);
+  text-align: center;
+  overflow-x: clip;
+}
+body.cerrado { overflow: hidden; height: 100vh; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+#cielo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+h1, h2, figcaption, .firma { font-family: "Dancing Script", cursive; }
+h1 { font-size: clamp(2.8rem, 12vw, 5.5rem); color: var(--oro); text-shadow: 0 0 24px #ff8fb388; }
+h2 { font-size: clamp(2rem, 8vw, 3.2rem); text-wrap: balance; }
+
+section {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.4rem; padding: 4rem 1.2rem;
+}
+
+.boton {
+  background: var(--rosa); color: #fff; font-weight: 600;
+  padding: .85rem 1.8rem; border-radius: 99px; box-shadow: 0 8px 24px #ff6f9c55;
+  transition: transform .2s;
+}
+.boton:hover { transform: scale(1.06); }
+.boton.suave { background: #ffffff22; box-shadow: none; }
+
+/* Sobre de entrada */
+#intro {
+  position: fixed; inset: 0; z-index: 20; background: var(--noche);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  transition: opacity .8s, visibility .8s;
+}
+#intro.fuera { opacity: 0; visibility: hidden; }
+#sobre {
+  position: relative; width: 240px; height: 160px; background: #f3d6c4;
+  border-radius: 10px; perspective: 600px; animation: flotar 3s ease-in-out infinite;
+}
+.solapa {
+  position: absolute; inset: 0 0 auto; height: 95px; background: #e9bfa9;
+  clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s;
+}
+.sello {
+  position: absolute; left: 50%; top: 68px; translate: -50% 0; width: 52px; height: 52px;
+  display: grid; place-items: center; border-radius: 50%; background: #c0264f; color: var(--corazon); font-size: 1.9rem;
+  transition: opacity .3s;
+}
+#intro.abriendo .solapa { transform: rotateX(180deg); }
+#intro.abriendo .sello { opacity: 0; }
+
+#sonido {
+  position: fixed; top: .8rem; right: .8rem; z-index: 10; width: 44px; height: 44px;
+  border-radius: 50%; background: #ffffff22; backdrop-filter: blur(6px);
+}
+#sonido.mudo { opacity: .45; text-decoration: line-through; }
+
+.flecha { font-size: 2.5rem; animation: flotar 1.6s ease-in-out infinite; }
+@keyframes flotar { 50% { transform: translateY(-10px); } }
+
+/* Fotos */
+/* Cada recuadro toma la forma de su foto (--r = ancho / alto) para no recortarla */
+.marco { background-position: center; background-size: contain; background-repeat: no-repeat; }
+.polaroid {
+  background: var(--crema); color: #4a2545; padding: 12px 12px 8px; border-radius: 6px;
+  box-shadow: 0 18px 40px #0007; rotate: -3deg;
+}
+.foto-polaroid { --r: .8; width: min(280px, 80vw); }
+.foto-polaroid .marco { width: 100%; aspect-ratio: var(--r); }
+.foto-polaroid figcaption { padding: .2rem; }
+figcaption { font-size: 1.6rem; }
+
+#contador { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; }
+#contador div { background: #ffffff14; border-radius: 18px; padding: 1rem; min-width: 100px; }
+#contador b { display: block; font-size: 2.2rem; color: var(--oro); font-variant-numeric: tabular-nums; }
+
+/* Figuritas que se encuentran al bajar */
+#camino { display: block; height: 300vh; padding: 0; }
+#camino .fijo {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 1rem;
+}
+/* La pareja: todas las poses comparten el mismo marco rosa */
+.escena {
+  position: relative; flex: none; overflow: hidden; cursor: pointer;
+  width: min(360px, 92vw, 52vh); aspect-ratio: 1.1;
+  background: #f2b4b7; border: 6px solid var(--crema); border-radius: 32px;
+  box-shadow: 0 20px 50px #0008; --lejos: 0;
+}
+.capa { position: absolute; opacity: 0; transition: opacity .5s; }
+.solo, .mano { left: 10%; bottom: 6%; width: 80%; }
+.solo.el { translate: calc(var(--lejos) * -11%) 0; }
+.solo.ella { translate: calc(var(--lejos) * 11%) 0; }
+.beso { left: -9%; bottom: 0; width: 118%; max-width: none; mask-image: linear-gradient(transparent, #000 5%); }
+[data-pose="caminando"] .solo, [data-pose="juntos"] .mano, [data-pose="beso"] .beso { opacity: 1; }
+[data-pose="beso"] .beso { animation: acercar .8s ease; }
+@keyframes acercar { from { transform: scale(.8); } }
+.andando .solo { animation: paso .45s ease-in-out infinite; }
+@keyframes paso { 25% { transform: rotate(-3deg) translateY(-7px); } 75% { transform: rotate(3deg) translateY(-7px); } }
+.escena.salta .solo, .escena.salta .mano { animation: salto .6s ease; }
+@keyframes salto { 40% { transform: translateY(-25px) scale(1.04); } }
+.encuentro {
+  position: absolute; left: 50%; top: 3%; translate: -50% 0; display: flex; gap: .4rem;
+  color: #888894; font-size: 2.2rem; line-height: 1;
+  scale: 0; transition: scale .5s cubic-bezier(.3, 1.8, .5, 1);
+}
+.encuentro span:nth-child(2) { translate: 0 14px; }
+[data-pose="juntos"] .encuentro, [data-pose="beso"] .encuentro { scale: 1; }
+[data-pose="beso"] .encuentro { animation: latido 1.2s ease-in-out infinite; }
+
+/* Constelación */
+#constelacion { position: relative; width: min(460px, 92vw); aspect-ratio: 1; }
+#constelacion svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#constelacion line { stroke: var(--oro); stroke-width: .5; opacity: 0; transition: opacity 1s; }
+#constelacion line.visible { opacity: .8; }
+.estrella {
+  position: absolute; translate: -50% -50%; width: 48px; height: 48px; font-size: 1.9rem;
+  color: #fff; text-shadow: 0 0 10px #fff; animation: titilar 2s ease-in-out infinite;
+}
+.estrella.encendida { color: var(--oro); text-shadow: 0 0 18px var(--oro), 0 0 32px var(--rosa); animation: none; }
+@keyframes titilar { 50% { opacity: .45; scale: .8; } }
+#constelacion.completa { animation: latido 1.2s ease-in-out infinite; }
+@keyframes latido { 15%, 45% { scale: 1.04; } }
+
+dialog {
+  margin: auto; border: 0; background: transparent; color: var(--crema); text-align: center;
+  width: min(360px, 92vw); max-height: 94vh; padding: 1rem;
+}
+dialog[open] { animation: aparecer .4s ease; }
+dialog::backdrop { background: #0d0a24e6; }
+dialog .foto-polaroid { width: min(100%, calc(56vh * var(--r) + 24px)); margin-inline: auto; }
+dialog p { margin: 1.2rem 0; font-size: 1.1rem; }
+@keyframes aparecer { from { opacity: 0; transform: scale(.7) rotate(6deg); } }
+
+/* Raspadita */
+.raspa {
+  --r: 1; position: relative; width: min(440px, 92vw, calc(60vh * var(--r))); aspect-ratio: var(--r);
+  border-radius: 22px; overflow: hidden;
+}
+.raspa .marco { position: absolute; inset: 0; }
+#raspadita { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; transition: opacity .8s; cursor: crosshair; }
+#raspadita.lista { opacity: 0; pointer-events: none; }
+
+/* Frasco */
+#frasco { width: 160px; height: 210px; position: relative; }
+.tapa { position: absolute; top: 0; left: 35px; width: 90px; height: 28px; background: #d9a066; border-radius: 8px; }
+.vidrio {
+  position: absolute; inset: 24px 0 0; border: 4px solid #ffffff88; border-radius: 30px 30px 45px 45px;
+  background: #ffffff14; overflow: hidden;
+}
+.vidrio::after {
+  content: "♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E  ♥\FE0E "; position: absolute; inset: auto 8px 8px;
+  color: var(--corazon); font-size: 1.8rem; line-height: 1.1; word-spacing: 2px;
+}
+#frasco.agitar { animation: agitar .5s; }
+@keyframes agitar { 25% { rotate: -10deg; } 75% { rotate: 10deg; } }
+#razon { min-height: 6rem; max-width: 420px; }
+#razon p {
+  background: var(--crema); color: #4a2545; padding: 1rem 1.4rem; border-radius: 14px;
+  font-size: 1.15rem; rotate: 1.5deg; animation: aparecer .5s;
+}
+
+/* Carta */
+#carta {
+  width: min(560px, 100%); text-align: left; color: #4a2545; padding: 2rem 1.6rem; border-radius: 10px;
+  background: repeating-linear-gradient(var(--crema) 0 31px, #e8cfd6 31px 32px);
+  box-shadow: 0 20px 50px #0008; line-height: 32px; font-size: 1.1rem; animation: aparecer .8s;
+}
+#texto-carta { white-space: pre-wrap; overflow-wrap: anywhere; }
+.firma { text-align: right; font-size: 1.7rem; margin-top: 32px; }
+
+/* Final */
+.opciones { display: flex; gap: 1rem; min-height: 60px; }
+#no { transition: translate .25s; }
+#celebracion { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; font-size: 1.3rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+}

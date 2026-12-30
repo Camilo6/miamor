@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nuestro pequeño universo 💫</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em'   font-size='90'>🩶</text></svg>">  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="cerrado">
+  <canvas id="cielo" aria-hidden="true"></canvas>
+
+  <div id="intro">
+    <button id="sobre" aria-label="Abrir el sobre">
+      <span class="solapa"></span>
+      <span class="sello">♥&#xFE0E;</span>
+    </button>
+    <p>Tienes una sorpresa, <b class="su-nombre"></b></p>
+    <small>toca el sobre 💌</small>
+  </div>
+
+  <button id="sonido" aria-label="Activar o silenciar música">🎵</button>
+
+  <main>
+    <section class="portada">
+      <h1>Para <span class="su-nombre"></span></h1>
+      <p>Te hice un pequeño universo. Baja despacito…</p>
+      <figure class="polaroid foto-polaroid"><div class="marco" data-foto="portada"></div><figcaption>tú y yo</figcaption></figure>
+      <span class="flecha">⌄</span>
+    </section>
+
+    <section>
+      <h2>Llevamos queriéndonos</h2>
+      <div id="contador">
+        <div><b id="c-dias">0</b><span>días</span></div>
+        <div><b id="c-horas">0</b><span>horas</span></div>
+        <div><b id="c-min">0</b><span>minutos</span></div>
+        <div><b id="c-seg">0</b><span>segundos</span></div>
+      </div>
+      <p>…y cada segundo ha valido la pena.</p>
+    </section>
+
+    <section id="camino">
+      <div class="fijo">
+        <h2>Entre millones de personas…</h2>
+        <div class="escena" data-pose="caminando">
+          <img class="capa solo el" src="imagenes/el.png" alt="él">
+          <img class="capa solo ella" src="imagenes/ella.png" alt="ella">
+          <img class="capa mano" src="imagenes/juntos.png" alt="nosotros tomados de la mano">
+          <img class="capa beso" src="imagenes/beso.jpg" alt="un beso">
+          <div class="encuentro"><span>♥</span><span>♥</span><span>♥</span></div>
+        </div>
+        <p id="frase-camino">sigue bajando para que se encuentren</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>La constelación de nosotros</h2>
+      <p>Cada estrella guarda un recuerdo. Enciéndelas todas.</p>
+      <div id="constelacion"><svg viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+      <p id="progreso" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>Raspa y descubre</h2>
+      <p>Pasa el dedo (o el mouse) para revelar algo.</p>
+      <div class="raspa">
+        <div class="marco" data-foto="sorpresa"></div>
+        <canvas id="raspadita"></canvas>
+      </div>
+      <button class="boton suave" id="revelar">Revelar</button>
+    </section>
+
+    <section>
+      <h2>El frasco de razones</h2>
+      <p>Tócalo y saca un porqué te amo.</p>
+      <button id="frasco" aria-label="Sacar una razón del frasco">
+        <span class="tapa"></span>
+        <span class="vidrio"></span>
+      </button>
+      <div id="razon" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <h2>Una carta para ti</h2>
+      <button class="boton" id="abrir-carta">Romper el sello 💌</button>
+      <article id="carta" hidden>
+        <div id="texto-carta"></div>
+        <p class="firma">Con todo mi amor,<br><span class="tu-nombre"></span></p>
+      </article>
+    </section>
+
+    <section class="final">
+      <h2 id="pregunta"></h2>
+      <div class="escena" data-pose="juntos">
+        <img class="capa mano" src="imagenes/juntos.png" alt="nosotros tomados de la mano">
+        <img class="capa beso" src="imagenes/beso.jpg" alt="un beso">
+        <div class="encuentro"><span>♥</span><span>♥</span><span>♥</span></div>
+      </div>
+      <div class="opciones">
+        <button class="boton" id="si">¡Sí! 🩶</button>
+        <button class="boton suave" id="no">No</button>
+      </div>
+      <div id="celebracion" hidden>
+        <p id="respuesta"></p>
+        <figure class="polaroid foto-polaroid"><div class="marco" data-foto="final"></div><figcaption>para siempre</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="recuerdo">
+    <figure class="polaroid foto-polaroid">
+      <div class="marco"></div>
+      <figcaption></figcaption>
+    </figure>
+    <p></p>
+    <form method="dialog"><button class="boton">Guardar en el corazón 🩶</button></form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="carta.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

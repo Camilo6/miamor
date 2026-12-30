@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Escribe tu carta 💌</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    main { max-width: 620px; margin: auto; padding: 2rem 1rem; display: flex; flex-direction: column; gap: 1rem; align-items: center; }
+    textarea { width: 100%; min-height: 55vh; padding: 1.2rem; border: 0; border-radius: 12px; font: 1.1rem/1.6 inherit; font-family: system-ui, sans-serif; background: var(--crema); color: #4a2545; resize: vertical; }
+  </style>
+</head>
+<body>
+  <main>
+    <h2>Escribe tu carta</h2>
+    <p>Se guarda como borrador en este navegador. Cuando termines, descarga <b>carta.js</b> y reemplaza el que está en la carpeta del proyecto.</p>
+    <textarea id="t" aria-label="Tu carta"></textarea>
+    <button class="boton" id="descargar">Descargar carta.js</button>
+    <p id="aviso" aria-live="polite"></p>
+  </main>
+  <script src="carta.js"></script>
+  <script>
+    const t = document.querySelector("#t");
+    let borrador = null;
+    try { borrador = localStorage.getItem("borrador-carta"); } catch {}
+    t.value = borrador ?? window.CARTA ?? "";
+    t.addEventListener("input", () => {
+      try { localStorage.setItem("borrador-carta", t.value); } catch {}
+    });
+    document.querySelector("#descargar").addEventListener("click", () => {
+      const contenido = "window.CARTA = " + JSON.stringify(t.value) + ";\n";
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([contenido], { type: "text/javascript;charset=utf-8" }));
+      a.download = "carta.js";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      document.querySelector("#aviso").textContent = "Listo 🩶 Mueve el archivo descargado a la carpeta del proyecto y reemplaza el anterior.";
+    });
+  </script>
+</body>
+</html>
